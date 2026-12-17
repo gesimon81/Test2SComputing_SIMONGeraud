@@ -1,5 +1,8 @@
 package reader;
 
+import java.io.IOException;
+import java.util.Optional;
+
 import model.DataLog;
 
 /**
@@ -7,5 +10,5 @@ import model.DataLog;
  */
 public interface DataReader {
 
-	DataLog readNext();
+	Optional<DataLog> readNext() throws IOException;
 }

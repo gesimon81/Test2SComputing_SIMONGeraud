@@ -5,6 +5,8 @@ import java.time.LocalTime;
 public record DataLog(
 		LocalTime timestamp,
 	    SensorName sensor,
-	    double value,
-	    int control
+	    Double value,
+	    Integer control,
+	    String log
 	    ) {}
+
