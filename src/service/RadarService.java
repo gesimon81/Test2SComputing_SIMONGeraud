@@ -8,20 +8,16 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.DataLog;
+import model.RadarConfiguration;
 import model.SensorName;
 import model.TrackingState;
 import reader.DataReader;
 
 public class RadarService {
-
-	// TODO fichier configuration
-	public static final double SENSOR_DIST_RANGE_MIN = 150.0;
-	public static final double SENSOR_DIST_RANGE_MAX = 3000.0;
-	public static final double SENSOR_PUIS_RANGE_MIN = 0.0;
-	public static final double SENSOR_PUIS_RANGE_MAX = 40.0;
 	
 	private DataReader reader;
 	private DataAnalyzerService analyzer;
+	private RadarConfiguration radarConfiguration;
 	
 	// Tracking state
 	private TrackingState trackingState;
@@ -50,10 +46,11 @@ public class RadarService {
 	
 	
 	
-	public RadarService(DataReader reader, DataAnalyzerService analyzer) {
+	public RadarService(DataReader reader, DataAnalyzerService analyzer, RadarConfiguration radarConfiguration) {
 		//TODO catch IOException for reader
 		this.reader = reader;
 		this.analyzer = analyzer;
+		this.radarConfiguration = radarConfiguration;
 	}
 
 	/**
@@ -68,6 +65,10 @@ public class RadarService {
 		// Creating the sensors state
 		this.isTimeSlotOpen = false;
 		this.isPowerLow = false;
+		this.isObjectLost = false;
+		this.hasEchoInTimeSlot = false;
+		this.isTransmitterOff = false;
+		this.isTransmitterSilent = false;
 		
 		this.previousAcceptedEchoInTimeSlot = null;
 		this.previousAcceptedLog = null;
@@ -149,7 +150,7 @@ public class RadarService {
 		if (dataLog.sensor().equals(SensorName.DIST) && this.previousAcceptedEchoInTimeSlot != null) {	
 			double speed = calculateSpeedBetweenTwoEchoes(dataLog, this.previousAcceptedEchoInTimeSlot);
 			
-			if (speed < 0 || speed > 10.0) {
+			if (speed < 0 || speed > this.radarConfiguration.maxEchoSpeed()) {
 				return false;
 			}
 		}	
@@ -185,13 +186,13 @@ public class RadarService {
 	 * @param value
 	 * @return
 	 */
-	private static boolean isInSensorRange(SensorName sensorName, Double value) {
+	private boolean isInSensorRange(SensorName sensorName, Double value) {
 		if (sensorName.equals(SensorName.PLAN)) {
 			return value == 0 || value == 1;
 		} else if (sensorName.equals(SensorName.DIST)) {
-			return value >= SENSOR_DIST_RANGE_MIN && value <= SENSOR_DIST_RANGE_MAX;
+			return value >= this.radarConfiguration.sensorDistRangeMin() && value <= this.radarConfiguration.sensorDistRangeMax();
 		} else {
-			return value >= SENSOR_PUIS_RANGE_MIN && value <= SENSOR_PUIS_RANGE_MAX;
+			return value >= this.radarConfiguration.sensorPuisRangeMin() && value <= this.radarConfiguration.sensorPuisRangeMax();
 		}
 	}
 	
@@ -239,7 +240,7 @@ public class RadarService {
 				// Opening the time slot
 				this.isTimeSlotOpen = true;
 				
-				this.firstEchoDeadline = dataLog.timestamp().plusSeconds(20);
+				this.firstEchoDeadline = dataLog.timestamp().plusSeconds(this.radarConfiguration.firstEchoDelay());
 			}
 		} else if (dataLog.sensor().equals(SensorName.DIST)) {
 			if (!this.isTimeSlotOpen) {
@@ -253,11 +254,11 @@ public class RadarService {
 				this.isObjectLost = false;
 				
 				this.firstEchoDeadline = null;
-				this.nextEchoDeadline = dataLog.timestamp().plusSeconds(6);
+				this.nextEchoDeadline = dataLog.timestamp().plusSeconds(this.radarConfiguration.nextEchoDelay());
 			}
 		} else {
 			this.isTransmitterSilent = false;
-			this.powerDeadline = dataLog.timestamp().plusSeconds(12);
+			this.powerDeadline = dataLog.timestamp().plusSeconds(this.radarConfiguration.powerDelay());
 			
 			if (dataLog.value() < 1) {				
 				this.isTransmitterOff = true;
