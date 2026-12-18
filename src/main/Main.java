@@ -12,13 +12,15 @@ import service.DataAnalyzerService;
 public class Main {
 
 	public static void main(String[] args) throws IOException {
-		DataReader reader = new CSVDataReader("data/donnees_poursuite.csv");
-		DataAnalyzerService analyzer = new DataAnalyzerService();
-		RadarConfiguration radarConfiguration = RadarConfigurationLoader.load("config/radar.properties");
-
-		RadarService service = new RadarService(reader, analyzer, radarConfiguration);
-		
-		service.start();
+		// try-with-resources to close the buffer in CSVDataReader
+		try (DataReader reader = new CSVDataReader("data/donnees_poursuite.csv")) {
+			RadarConfiguration radarConfiguration = RadarConfigurationLoader.load("config/radar.properties");
+			DataAnalyzerService analyzer = new DataAnalyzerService(radarConfiguration);
+	
+			RadarService service = new RadarService(reader, analyzer, radarConfiguration);
+			
+			service.start();
+		}
 	}
 
 }

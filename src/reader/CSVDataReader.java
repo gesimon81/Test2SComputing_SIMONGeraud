@@ -103,4 +103,9 @@ public class CSVDataReader implements DataReader {
 			return null;
 		}
 	}
+
+	@Override
+	public void close() throws IOException {
+		this.reader.close();
+	}
 }
