@@ -4,16 +4,16 @@ import java.io.IOException;
 
 import reader.CSVDataReader;
 import reader.DataReader;
-import service.AnalysisService;
-import service.DataAnalyzer;
+import service.RadarService;
+import service.DataAnalyzerService;
 
 public class Main {
 
 	public static void main(String[] args) throws IOException {
 		DataReader reader = new CSVDataReader("data/donnees_poursuite.csv");
-		DataAnalyzer analyzer = new DataAnalyzer();
+		DataAnalyzerService analyzer = new DataAnalyzerService();
 
-		AnalysisService service = new AnalysisService(reader, analyzer);
+		RadarService service = new RadarService(reader, analyzer);
 		
 		service.start();
 	}
