@@ -1,7 +1,6 @@
 package service;
 
 import java.io.IOException;
-import java.time.Duration;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -14,7 +13,6 @@ import model.DataLog;
 import model.DeadlineType;
 import model.ExpiredDeadline;
 import model.RadarConfiguration;
-import model.SensorName;
 import model.TrackingState;
 import reader.DataReader;
 
@@ -201,7 +199,7 @@ public class RadarService {
 		
 		// Collecting the expired deadlines
 		
-		// !LocalTime.isAfter() is equivalent to <=
+		// !LocalTime.isAfter() is equivalent to .isBefore() + equals()
 		if (this.firstEchoDeadline != null && !this.firstEchoDeadline.isAfter(currentTimestamp)) {
 			if (this.isTimeSlotOpen) {
 				// No echo detected 20s after the opening of the time slot
