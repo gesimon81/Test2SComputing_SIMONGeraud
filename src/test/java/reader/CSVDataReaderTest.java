@@ -1,6 +1,11 @@
-package tests;
+package reader;
 
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,12 +20,11 @@ import org.junit.jupiter.api.io.TempDir;
 
 import model.DataLog;
 import model.SensorName;
-import reader.CSVDataReader;
 
 /**
  * Testing the reading data from CSV file and the parsing into DataLog object 
  */
-class CSVDataReaderTest {
+public class CSVDataReaderTest {
 	
 	@TempDir
     Path tempDir;
