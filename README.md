@@ -25,6 +25,7 @@ Dans le cadre du test technique, le script s'exécute en utilisant un fichier .c
 - Java JDK 21 ou supérieur
 - Aucune installation de Maven nécessaire: le projet utilise Maven Wrapper pour gérer la version de Maven et les dépendances.
 - Une connexion internet est nécessaire lors de la première utilisation du Wrapper pour télécharger Maven et les dépendances.
+- Sur Windows, il est recommandé de cloner le projet dans un répertoire non synchronisé par OneDrive pour éviter un conflit lors de la suppression des fichiers temporaires générés par Maven.
 
 
 ### Configuration
