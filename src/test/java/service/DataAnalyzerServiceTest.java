@@ -1,6 +1,8 @@
-package tests;
+package service;
 
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalTime;
 import java.util.HashSet;
@@ -15,9 +17,8 @@ import model.DataLog;
 import model.DataValidationError;
 import model.RadarConfiguration;
 import model.SensorName;
-import service.DataAnalyzerService;
 
-class DataAnalyzerServiceTest {
+public class DataAnalyzerServiceTest {
 	
 	private DataAnalyzerService analyzerService;
 	private RadarConfiguration radarConfiguration;

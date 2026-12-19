@@ -1,7 +1,8 @@
+package service;
 
-package tests;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -22,10 +23,8 @@ import model.DataLog;
 import model.RadarConfiguration;
 import model.SensorName;
 import reader.DataReader;
-import service.DataAnalyzerService;
-import service.RadarService;
 
-class RadarServiceTest {
+public class RadarServiceTest {
 
     private RadarConfiguration radarConfiguration;
     private DataAnalyzerService analyzerService;
