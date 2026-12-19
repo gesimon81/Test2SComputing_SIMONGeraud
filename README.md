@@ -67,12 +67,18 @@ Pour des tests différents, il est possible de remplacer le fichier .csv ou de m
 - La gestion des erreurs lors de la lecture du fichier ou du parsing remplace la valeur d'un attribut par un null. Cela permet lors du contrôle d'identifier les données à rejeter et de ne pas stopper le programme.
 
 
-### Tests unitaires
+## Tests unitaires
 
 - Utilisation de JUnit 5 
 
 - Validation des règles de lecture et de validation des relevés avec différents paramètres
-=> /src/tests/CSVDataReaderTest.java ; /src/tests/DataAnalyzerServiceTest.java
+=> /src/tests/CSVDataReaderTest.java ; /src/tests/DataAnalyzerServiceTest.java 
+
+- Validation du traitement des données, des changements d'état de la poursuite et du déclenchements des délais
+=> /src/tests/RadarServiceTest.java
+
+- Suite de tests pour lancer tous les tests en un clic
+=> /src/tests/AllTests
 
 
 ## Améliorations possibles

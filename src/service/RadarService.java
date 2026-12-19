@@ -53,7 +53,7 @@ public class RadarService {
 	
 	
 	public RadarService(DataReader reader, DataAnalyzerService analyzer, RadarConfiguration radarConfiguration) {
-		//TODO catch IOException for reader
+		// The IOException from reader is let throwable as it should avoid the script if we can't access the datasource
 		this.reader = reader;
 		this.analyzer = analyzer;
 		this.radarConfiguration = radarConfiguration;
@@ -64,7 +64,7 @@ public class RadarService {
 	 * @throws IOException
 	 */
 	public void start() throws IOException {
-		System.out.println("Starting analysis");
+		System.out.println("Début de l'analyse");
 		
 		this.trackingState = TrackingState.ATTENTE;
 		
