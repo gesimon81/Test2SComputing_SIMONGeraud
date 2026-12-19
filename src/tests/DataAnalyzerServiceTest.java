@@ -31,7 +31,7 @@ class DataAnalyzerServiceTest {
 
 	@BeforeEach
 	void setUp() throws Exception {
-		this.radarConfiguration = RadarConfigurationLoader.load("config/radar.properties");
+		this.radarConfiguration = RadarConfigurationLoader.load("config/radar.test.properties");
 		this.analyzerService = new DataAnalyzerService(this.radarConfiguration);
 		
 		// Reset analyzer context

@@ -2,6 +2,7 @@ package service;
 
 import java.io.IOException;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -21,6 +22,8 @@ public class RadarService {
 	private final DataReader reader;
 	private final DataAnalyzerService analyzer;
 	private final RadarConfiguration radarConfiguration;
+	
+	private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
 	
 	// Tracking state
 	private TrackingState trackingState;
@@ -132,10 +135,10 @@ public class RadarService {
 		switch (dataLog.sensor()) {
 			case DIST:
 				if (!this.isTimeSlotOpen) {
-					System.err.println(dataLog.timestamp() + " ALERTE écho reçu en dehors d'un créneau ouvert");
+					System.err.println(dataLog.timestamp().format(TIME_FORMATTER) + " ALERTE écho reçu en dehors d'un créneau ouvert");
 				} else {
 					if (this.isTransmitterOff)
-						System.err.println(dataLog.timestamp() + " ALERTE écho reçu alors que l'émetteur est coupé");
+						System.err.println(dataLog.timestamp().format(TIME_FORMATTER) + " ALERTE écho reçu alors que l'émetteur est coupé");
 					
 					this.previousAcceptedEchoInTimeSlot = dataLog;
 					this.hasEchoInTimeSlot = true;
@@ -281,7 +284,7 @@ public class RadarService {
 	    }
 
 	    if (newState != this.trackingState) {
-	        System.out.println(timestamp + " ETAT " + this.trackingState + " -> " + newState);
+	        System.out.println(timestamp.format(TIME_FORMATTER) + " ETAT " + this.trackingState + " -> " + newState);
 	        this.trackingState = newState;
 	    }
 	}
