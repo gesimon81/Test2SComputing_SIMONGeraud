@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.Set;
 
 import model.DataLog;
+import model.DataValidationError;
 import model.RadarConfiguration;
 import model.SensorName;
 
@@ -23,7 +24,45 @@ public class DataAnalyzerService {
 	 * @param acceptedKeys
 	 * @return
 	 */
-	public boolean isDataValid(DataLog dataLog, DataLog lastAcceptedLog, DataLog previousAcceptedEchoInTimeSlot, Set<String> acceptedKeys) {
+	public DataValidationError checkDataValidation(DataLog dataLog, DataLog lastAcceptedLog, DataLog previousAcceptedEchoInTimeSlot, Set<String> acceptedKeys) {
+		// 4 fields are filled
+		if (dataLog == null || dataLog.timestamp() == null || dataLog.sensor() == null || dataLog.value() == null || dataLog.control() == null)
+			return DataValidationError.INCORRECT_FIELD;
+		
+		String [] fields = dataLog.log().split(",", -1);
+		if (fields.length != 4)
+			return DataValidationError.NUMBER_OF_FIELDS;
+		
+		// Control field
+		if (this.calculateControlField(dataLog.log()) != dataLog.control())
+			return DataValidationError.CONTROL_VALUE;
+		
+		// Not a duplicate
+		String key = dataLog.timestamp() + "_" + dataLog.sensor().toString();
+		if (acceptedKeys.contains(key))
+			return DataValidationError.DUPLICATED;
+		
+		// Match the chronology 
+		if (lastAcceptedLog != null && dataLog.timestamp().isBefore(lastAcceptedLog.timestamp()))
+			return DataValidationError.TIMELINE_ERROR;
+		
+		// Value in the sensor range
+		if (!isInSensorRange(dataLog.sensor(), dataLog.value()))
+			return DataValidationError.OUT_OF_RANGE;
+			
+		// Matching speed of the previous echo
+		if (dataLog.sensor().equals(SensorName.DIST) && previousAcceptedEchoInTimeSlot != null) {	
+			double speed = this.calculateSpeedBetweenTwoEchoes(dataLog, previousAcceptedEchoInTimeSlot);
+			
+			if (speed < 0 || speed > this.radarConfiguration.maxEchoSpeed()) {
+				return DataValidationError.ECHO_SPEED;
+			}
+		}	
+	
+		return DataValidationError.NO_ERROR;
+	}
+	
+	public boolean isDataValid2(DataLog dataLog, DataLog lastAcceptedLog, DataLog previousAcceptedEchoInTimeSlot, Set<String> acceptedKeys) {
 		// 4 fields are filled
 		if (dataLog == null || dataLog.timestamp() == null || dataLog.sensor() == null || dataLog.value() == null || dataLog.control() == null)
 			return false;

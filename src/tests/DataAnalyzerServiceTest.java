@@ -7,12 +7,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import config.RadarConfigurationLoader;
 import model.DataLog;
+import model.DataValidationError;
 import model.RadarConfiguration;
 import model.SensorName;
 import service.DataAnalyzerService;
@@ -79,7 +79,7 @@ class DataAnalyzerServiceTest {
      * Validates a log using the default test context.
      */
     private boolean isValid(DataLog dataLog) {
-        return this.analyzerService.isDataValid(dataLog, this.lastAcceptedLog, this.previousAcceptedEchoInTimeSlot, this.acceptedKeys);
+        return this.analyzerService.checkDataValidation(dataLog, this.lastAcceptedLog, this.previousAcceptedEchoInTimeSlot, this.acceptedKeys).equals(DataValidationError.NO_ERROR);
     }
 	
     @Test
