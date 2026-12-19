@@ -11,9 +11,11 @@ import service.DataAnalyzerService;
 
 public class Main {
 
-	public static void main(String[] args) throws IOException {
+	public static void main(String[] args) throws IOException {		
+		String filePath = args.length > 0 ? args[0] : "data/donnees_poursuite.csv";
+		
 		// try-with-resources to close the buffer in CSVDataReader
-		try (DataReader reader = new CSVDataReader("data/donnees_poursuite.csv")) {
+		try (DataReader reader = new CSVDataReader(filePath)) {
 			RadarConfiguration radarConfiguration = RadarConfigurationLoader.load("config/radar.properties");
 			DataAnalyzerService analyzer = new DataAnalyzerService(radarConfiguration);
 	
