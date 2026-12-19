@@ -1,0 +1,6 @@
+main\TestAll.class
+service\DataAnalyzerServiceTest.class
+service\RadarServiceTest$ConsoleOutput.class
+service\RadarServiceTest$InMemoryDataReader.class
+reader\CSVDataReaderTest.class
+service\RadarServiceTest.class

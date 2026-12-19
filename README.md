@@ -20,20 +20,58 @@ Dans le cadre du test technique, le script s'exécute en utilisant un fichier .c
 
 ## Exécution du programme
 
-- Version minimale de Java : 21
-- Le programme principal ne nécessite pas de bibliothèque externe. Le projet ne repose donc pas sur Maven ou Gradle. Il peut être importé et exécuté directement dans un IDE compatible ou un environnement Java configuré.
-- Les tests utilisent JUnit 5, qui doit être ajouté au Classpath de l'environnement de développement pour permettre leur exécution. 
+### Prérequis
+
+- Java JDK 21 ou supérieur
+- Aucune installation de Maven nécessaire: le projet utilise Maven Wrapper pour gérer la version de Maven et les dépendances.
+- Une connexion internet est nécessaire lors de la première utilisation du Wrapper pour télécharger Maven et les dépendances.
+
+
+### Configuration
+
 - Les chemins utilisés sont relatifs à la racine du projet.
 - Les propriétés du radar sont modifiables dans /config/radar.properties
 - Le fichier de données CSV utilisé pour la simulation est stocké dans /data/donnees_poursuite.csv par défaut. Un autre chemin peut être transmis en argument au lancement.
+- Les tests unitaires utilisent JUnit 5. Les dépendances sont importées automatiquement avec le projet. 
 
-Le lancement depuis un IDE est privilégié dans cette version du projet. La génération d'un JAR exécutable pourra être envisagée dans une évolution ultérieure. 
 
-Pour lancer depuis le terminal, depuis la racine du projet: 
-> java src/main/Main.java
+### Compiler le projet
+
+Depuis la racine du projet, dans un terminal de commande :
+
+- Windows
+
+> .\mvnw.cmd clean package
+
+- Linux/macOS
+
+> .\mvnw clean package
+
+
+### Lancer le programme
+
+- Windows
+
+> java -cp target/classes main.Main
+
+- Linux/macOS
+
+> java -cp target/classes main.Main
 
 Pour utiliser un autre fichier CSV:
-> java src/main/Main.java data/donnees_poursuite.csv
+
+> java -cp target/classes main.Main fichier.csv
+
+
+### Exécuter les tests
+
+- Windows
+
+> .\mvnw.cmd clean test
+
+- Linux/macOS
+
+> ./mvnw clean test
 
 
 ## Fonctionnement
