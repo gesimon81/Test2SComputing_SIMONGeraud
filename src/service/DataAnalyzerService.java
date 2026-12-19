@@ -18,11 +18,18 @@ public class DataAnalyzerService {
 	/**
 	 * Control steps to validate a log or rejecting it
 	 * @param dataLog
+	 * @param lastAcceptedLog
+	 * @param previousAcceptedEchoInTimeSlot
+	 * @param acceptedKeys
 	 * @return
 	 */
 	public boolean isDataValid(DataLog dataLog, DataLog lastAcceptedLog, DataLog previousAcceptedEchoInTimeSlot, Set<String> acceptedKeys) {
 		// 4 fields are filled
 		if (dataLog == null || dataLog.timestamp() == null || dataLog.sensor() == null || dataLog.value() == null || dataLog.control() == null)
+			return false;
+		
+		String [] fields = dataLog.log().split(",", -1);
+		if (fields.length != 4)
 			return false;
 		
 		// Control field

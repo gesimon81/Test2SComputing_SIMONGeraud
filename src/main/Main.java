@@ -20,6 +20,8 @@ public class Main {
 			RadarService service = new RadarService(reader, analyzer, radarConfiguration);
 			
 			service.start();
+		} catch (IOException e) {
+			System.err.println("Erreur d'entrée/sortie : " + e.getMessage());
 		}
 	}
 
