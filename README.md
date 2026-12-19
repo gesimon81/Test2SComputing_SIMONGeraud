@@ -22,15 +22,18 @@ Dans le cadre du test technique, le script s'exécute en utilisant un fichier .c
 
 - Version minimale de Java : 21
 - Le programme principal ne nécessite pas de bibliothèque externe. Le projet ne repose donc pas sur Maven ou Gradle. Il peut être importé et exécuté directement dans un IDE compatible ou un environnement Java configuré.
-- Les tests utilisent JUnit 5, qui doit être ajouté au Classpath de l'environnement de développement pour permettre leur exécution. Chaque cas de test est associé à un composant ( CSVDataReader.java -> CSVDataReaderTest.java ; DataAnalyzerService.java -> DataAnalyzerServiceTest.java ), ou être utilisés sous forme de Suite Tests en exécutant TestsSuiteDataAcquisition.java .
+- Les tests utilisent JUnit 5, qui doit être ajouté au Classpath de l'environnement de développement pour permettre leur exécution. 
 - Les chemins utilisés sont relatifs à la racine du projet.
 - Les propriétés du radar sont modifiables dans /config/radar.properties
-- Le fichier de données CSV utilisé pour la simulation est stocké dans /data/donnees_poursuite.csv . Son chemin est défini dans Main.java .
+- Le fichier de données CSV utilisé pour la simulation est stocké dans /data/donnees_poursuite.csv par défaut. Un autre chemin peut être transmis en argument au lancement.
 
 Le lancement depuis un IDE est privilégié dans cette version du projet. La génération d'un JAR exécutable pourra être envisagée dans une évolution ultérieure. 
 
 Pour lancer depuis le terminal, depuis la racine du projet: 
-> $ java src/main/Main.java
+> java src/main/Main.java
+
+Pour utiliser un autre fichier CSV:
+> java src/main/Main.java data/donnees_poursuite.csv
 
 
 ## Fonctionnement

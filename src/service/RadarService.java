@@ -11,6 +11,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.DataLog;
+import model.DataValidationError;
 import model.DeadlineType;
 import model.ExpiredDeadline;
 import model.RadarConfiguration;
@@ -103,24 +104,59 @@ public class RadarService {
 			
 			this.nbLogsRead++;
 			
-			
-			if (this.analyzer.isDataValid(dataLog, this.lastAcceptedLog, this.previousAcceptedEchoInTimeSlot, this.acceptedKeys)) {
-				// A rejected log doesn't move time forward
-				this.processDeadlines(dataLog.timestamp());
+			DataValidationError dataValidation = this.analyzer.checkDataValidation(dataLog, this.lastAcceptedLog, this.previousAcceptedEchoInTimeSlot, this.acceptedKeys);
+			switch (dataValidation) {
+				case NO_ERROR:
+					// A rejected log doesn't move time forward
+					this.processDeadlines(dataLog.timestamp());
+					
+					
+					String key = dataLog.timestamp() + "_" + dataLog.sensor().toString();
+					this.acceptedKeys.add(key);
+					
+					this.lastAcceptedLog = dataLog;
+					this.nbLogsAccepted++;
+					
+					this.processDataLog(dataLog);
+					
+					this.updateTrackingState(dataLog.timestamp());
+					
+					break;
+					
+				case INCORRECT_FIELD:
+					System.out.println("REJET ligne " + this.nbLogsRead + " : contrôle faux - champ non lisible");
+					this.nbLogsRejected++;
+					break;
+					
+				case NUMBER_OF_FIELDS:
+					System.out.println("REJET ligne " + this.nbLogsRead + " : contrôle faux - nombre de champs incorrect");
+					this.nbLogsRejected++;
+					break;
+					
+				case CONTROL_VALUE:
+					System.out.println("REJET ligne " + this.nbLogsRead + " : contrôle faux - champ de contrôle incorrect");
+					this.nbLogsRejected++;
+					break;
+					
+				case DUPLICATED:
+					System.out.println("REJET ligne " + this.nbLogsRead + " : contrôle faux - relevé en doublon");
+					this.nbLogsRejected++;
+					break;
 				
-				
-				String key = dataLog.timestamp() + "_" + dataLog.sensor().toString();
-				this.acceptedKeys.add(key);
-				
-				this.lastAcceptedLog = dataLog;
-				this.nbLogsAccepted++;
-				
-				this.processDataLog(dataLog);
-				
-				this.updateTrackingState(dataLog.timestamp());
-			} else {
-				System.out.println("REJET ligne " + this.nbLogsRead + " : contrôle faux");
-				this.nbLogsRejected++;
+				case TIMELINE_ERROR:
+					System.out.println("REJET ligne " + this.nbLogsRead + " : contrôle faux - horodatage antérieur au dernier relevé");
+					this.nbLogsRejected++;
+					break;
+					
+				case OUT_OF_RANGE:
+					System.out.println("REJET ligne " + this.nbLogsRead + " : contrôle faux - valeur hors de la plage du capteur");
+					this.nbLogsRejected++;
+					break;
+					
+				case ECHO_SPEED:
+					System.out.println("REJET ligne " + this.nbLogsRead + " : contrôle faux - vitesse apparente trop importante");
+					this.nbLogsRejected++;
+					break;
 			}
 		}
 		
